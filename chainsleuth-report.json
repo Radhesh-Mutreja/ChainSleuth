@@ -1,0 +1,104 @@
+{
+  "project": "ChainSleuth",
+  "generated_utc": "2026-12-16T16:27:59.252602+00:00",
+  "case_type": "synthetic educational demonstration",
+  "chain": {
+    "valid": true,
+    "block_count": 2,
+    "difficulty": 2
+  },
+  "transaction_evidence": {
+    "count": 9,
+    "merkle_root": "1038a9557e6cafc8d19253c60036dc5e0c98350ed0ea5dfda86f7313f24b9334",
+    "note": "Root commits to the ordered synthetic transaction strings in this report."
+  },
+  "investigation": {
+    "start_wallet": "Victim",
+    "forward_trace": [
+      {
+        "hop": 1,
+        "txid": "tx01",
+        "sender": "Victim",
+        "receiver": "Scammer1",
+        "amount": 10.0,
+        "receiver_label": null
+      },
+      {
+        "hop": 2,
+        "txid": "tx02",
+        "sender": "Scammer1",
+        "receiver": "Mule1",
+        "amount": 4.0,
+        "receiver_label": null
+      },
+      {
+        "hop": 2,
+        "txid": "tx03",
+        "sender": "Scammer1",
+        "receiver": "Mule2",
+        "amount": 3.0,
+        "receiver_label": null
+      },
+      {
+        "hop": 2,
+        "txid": "tx04",
+        "sender": "Scammer1",
+        "receiver": "Mule3",
+        "amount": 2.9,
+        "receiver_label": null
+      },
+      {
+        "hop": 3,
+        "txid": "tx05",
+        "sender": "Mule1",
+        "receiver": "Mixer",
+        "amount": 3.9,
+        "receiver_label": "mixing service"
+      },
+      {
+        "hop": 3,
+        "txid": "tx06",
+        "sender": "Mule2",
+        "receiver": "Mixer",
+        "amount": 2.9,
+        "receiver_label": "mixing service"
+      },
+      {
+        "hop": 3,
+        "txid": "tx07",
+        "sender": "Mule3",
+        "receiver": "Exchange",
+        "amount": 2.8,
+        "receiver_label": "exchange (records may be available through lawful process)"
+      },
+      {
+        "hop": 4,
+        "txid": "tx08",
+        "sender": "Mixer",
+        "receiver": "Wallet9",
+        "amount": 6.5,
+        "receiver_label": null
+      }
+    ],
+    "reached_wallets": [
+      "Exchange",
+      "Mixer",
+      "Mule1",
+      "Mule2",
+      "Mule3",
+      "Scammer1",
+      "Wallet9"
+    ],
+    "risk_indicators": [
+      "Exchange is labelled as an exchange; records may require lawful process",
+      "Mixer is labelled as a mixing service in the supplied dataset",
+      "Scammer1 distributes funds to 3 distinct recipients (possible layering pattern)"
+    ]
+  },
+  "limitations": [
+    "All data and entity labels are synthetic.",
+    "Risk indicators are heuristics, not proof of criminal activity.",
+    "Wallet labels do not establish the identity of a person.",
+    "This report is not a substitute for validated forensic tooling or legal process."
+  ]
+}

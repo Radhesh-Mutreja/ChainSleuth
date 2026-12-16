@@ -1,134 +1,39 @@
-# ChainSleuth — Blockchain Security & Digital Forensics Lab
+# ChainSleuth 🔍⛓️
 
-ChainSleuth is an offline, educational blockchain security and digital-forensics project. It combines a toy proof-of-work blockchain, Merkle-tree integrity checks, RSA digital signatures, wallet transaction tracing, suspicious-flow heuristics, and Solidity smart-contract security demonstrations.
+**An educational blockchain security and digital forensics platform** combining cryptographic verification, transaction tracing, and smart contract security analysis.
 
-> **Scope:** This is a local simulation, not a production blockchain, cryptocurrency, exchange-monitoring system, or attribution engine. Wallet labels and transactions are synthetic. Heuristic flags are investigative leads, not proof of wrongdoing.
+ChainSleuth brings together blockchain fundamentals and cybersecurity concepts in one hands-on Python and Solidity project.
 
-## Features
+## 🚀 Features
 
-- **Blockchain core:** SHA-256 block hashing, configurable proof-of-work, chain-link validation, and tamper detection.
-- **Merkle tree:** transaction leaves, odd-leaf duplication, root calculation, and inclusion proofs.
-- **Digital signatures:** RSA-PSS signing and verification, including tamper checks.
-- **Transaction forensics:** directed wallet graph, forward/backward tracing, hop limits, known-entity labels, and explainable risk indicators.
-- **Investigation report:** JSON report with chain status, transaction count, Merkle root, traced wallets, and flags.
-- **Solidity lab:** storage, rental, voting, vulnerable reentrancy example, and secured withdrawal pattern.
+- **Toy Blockchain:** SHA-256 hashing, block creation, and proof-of-work mining.
+- **Merkle Trees:** Transaction integrity verification and Merkle root generation.
+- **Digital Signatures:** RSA-PSS signing and signature verification.
+- **CryptoTracer:** Synthetic wallet transaction tracing and suspicious activity analysis.
+- **Smart Contract Security:** Solidity examples covering common contract patterns and vulnerabilities.
+- **Security Reporting:** Generate readable reports from transaction investigations.
 
-## Architecture
+## 🛠️ Technologies
 
-```text
-                     ChainSleuth CLI
-                           |
-       +-------------------+-------------------+
-       |                   |                   |
-   Blockchain           Crypto              Forensics
-   - blocks             - Merkle tree       - wallet graph
-   - PoW                - RSA-PSS           - tracing
-   - validation         - verification      - risk flags
-       |                   |                   |
-       +-------------------+-------------------+
-                           |
-                    Investigation report
-                           |
-                  Solidity Security Lab
-          - Storage / Rental / Voting contracts
-          - VulnerableBank / SecureBank
-```
+- Python
+- Solidity
+- SHA-256
+- RSA-PSS
+- Ethereum smart contract concepts
+- Pytest
 
-## Quick start
-
-Requires Python 3.10+.
-
-```bash
-# Optional: create a virtual environment
-python -m venv .venv
-
-# Windows
-.venv\Scripts\activate
-
-# macOS / Linux
-source .venv/bin/activate
-
-pip install -r requirements.txt
-python -m chainsleuth demo
-```
-
-Run individual modules:
-
-```bash
-python -m chainsleuth chain
-python -m chainsleuth merkle
-python -m chainsleuth signature
-python -m chainsleuth trace Victim
-python -m chainsleuth report
-```
-
-Run tests:
-
-```bash
-pip install -r requirements-dev.txt
-pytest -q
-```
-
-## Example investigation
-
-The built-in dataset is entirely synthetic. It models a victim wallet sending funds to a suspicious wallet, which distributes funds across several intermediary wallets. Some funds then reach a synthetic mixer label or exchange label.
-
-```bash
-python -m chainsleuth trace Victim
-python -m chainsleuth report
-```
-
-The tracer uses breadth-first search (BFS). It reports paths and simple indicators such as:
-- one wallet sending to three or more distinct recipients;
-- funds reaching an entity labelled as a mixing service;
-- funds reaching an entity labelled as an exchange where a lawful investigator might seek records.
-
-These labels are supplied by the demo dataset. The program does not identify real-world wallet owners.
-
-## Solidity lab (Remix IDE)
-
-Open the `.sol` files in `contracts/` using [Remix IDE](https://remix.ethereum.org/).
-
-Suggested order:
-1. `Storage.sol` — deploy, store a number, retrieve it.
-2. `HouseRental.sol` — deploy with a rent amount in wei; test landlord and tenant functions.
-3. `Voting.sol` — deploy with candidate names; vote, close voting, inspect winner.
-4. `VulnerableBank.sol` — inspect the unsafe external call before the balance update.
-5. `SecureBank.sol` — compare the checks-effects-interactions pattern and reentrancy guard.
-
-**Important:** `VulnerableBank.sol` is intentionally insecure and must only be used in Remix VM or another isolated local test environment. Never deploy it with real funds.
-
-The Solidity contracts are educational standalone contracts. They are not automatically connected to the Python simulator.
-
-## Security design notes
-
-### Blockchain integrity
-Each block hashes its index, timestamp, data, previous hash, and nonce. Mining searches for a hash with a configurable number of leading zeroes. Validation recomputes hashes and checks previous-hash links.
-
-This is a teaching implementation. It does not implement peer-to-peer consensus, difficulty adjustment, fork choice, networking, persistent storage, or production-grade transaction validation.
-
-### Merkle tree
-Transactions are hashed into leaves. Adjacent hashes are concatenated and hashed repeatedly until one root remains. When a level has an odd number of nodes, the final node is duplicated. Inclusion proofs allow a verifier to check whether a transaction hash is committed by a root.
-
-### Digital signatures
-RSA-PSS with SHA-256 is used to sign transaction payloads. The public key verifies authenticity and detects payload modification. The demo generates a fresh key pair each run; it does not provide identity certification or key management.
-
-### Reentrancy
-The vulnerable example transfers Ether before updating the caller's balance. A malicious receiver can call back into `withdraw()` before the balance is cleared. The secure example updates state before the external call and uses a reentrancy guard.
-
-## Project structure
+## 📁 Project Structure
 
 ```text
 ChainSleuth/
 ├── chainsleuth/
-│   ├── __init__.py
-│   ├── __main__.py
 │   ├── blockchain.py
 │   ├── merkle.py
 │   ├── signatures.py
 │   ├── forensics.py
 │   ├── reporting.py
-│   └── demo_data.py
+│   ├── demo_data.py
+│   └── __main__.py
 ├── contracts/
 │   ├── Storage.sol
 │   ├── HouseRental.sol
@@ -144,18 +49,95 @@ ChainSleuth/
 │   └── SECURITY_MODEL.md
 ├── requirements.txt
 ├── requirements-dev.txt
-└── LICENSE
+├── LICENSE
+└── README.md
 ```
 
-## Roadmap
+## ⚙️ Installation
 
-- [ ] Add persistent SQLite case storage.
-- [ ] Add a Streamlit investigation dashboard.
-- [ ] Add CSV transaction import with schema validation.
-- [ ] Add configurable graph-risk rules and case notes.
-- [ ] Add Solidity unit tests and static-analysis workflow.
-- [ ] Add reproducible signed case-export bundles.
+Clone the repository:
 
-## Disclaimer
+```bash
+git clone https://github.com/Radhesh-Mutreja/ChainSleuth.git
+cd ChainSleuth
+```
 
-ChainSleuth is intended for education, defensive security training, and analysis of synthetic or lawfully obtained data. Do not use it to access wallets, deanonymize individuals, or investigate transactions without appropriate legal authority.
+Create and activate a virtual environment:
+
+```bash
+python -m venv .venv
+```
+
+Install dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+For development and testing:
+
+```bash
+pip install -r requirements-dev.txt
+```
+
+## ▶️ Usage
+
+Run the complete demonstration:
+
+```bash
+python -m chainsleuth demo
+```
+
+Explore individual modules:
+
+```bash
+python -m chainsleuth chain
+python -m chainsleuth merkle
+python -m chainsleuth signature
+python -m chainsleuth trace Victim
+python -m chainsleuth report
+```
+
+Run the test suite:
+
+```bash
+pytest
+```
+
+## 🔐 Security Concepts Demonstrated
+
+| Concept | Implementation |
+|---|---|
+| Cryptographic hashing | SHA-256 |
+| Data integrity | Merkle Trees |
+| Authentication | RSA-PSS Digital Signatures |
+| Blockchain fundamentals | Hash-linked blocks and proof-of-work |
+| Transaction analysis | Wallet tracing and red-flag detection |
+| Smart contract vulnerabilities | Reentrancy |
+| Secure contract development | Checks-Effects-Interactions pattern |
+
+## ⚠️ Disclaimer
+
+ChainSleuth is an educational project. Its blockchain and transaction-tracing components use simplified logic and synthetic data.
+
+It is not a production blockchain, a real-world cryptocurrency investigation platform, or a substitute for professional forensic tools. The Solidity contracts are intended for security education and should not be deployed with real funds.
+
+## 🔮 Future Improvements
+
+- Interactive transaction graph visualization
+- Integration with Ethereum testnets
+- Expanded smart contract vulnerability demonstrations
+- More advanced forensic heuristics
+- Automated investigation report generation
+
+## 👨‍💻 Author
+
+**Radhesh Mutreja**
+
+GitHub: [@Radhesh-Mutreja](https://github.com/Radhesh-Mutreja)
+
+MSc Digital Forensics and Information Security | Cybersecurity | Blockchain Security | Digital Forensics
+
+---
+
+*Built as a hands-on exploration of blockchain technology, cryptography, and digital forensics.*
